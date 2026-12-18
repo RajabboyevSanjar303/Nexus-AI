@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXUS — Next-generation AI infrastructure powering the future of intelligent systems. Premium 3D interactive experience.">
+<meta name="keywords" content="AI, technology, infrastructure, future, 3D, innovation">
+<title>NEXUS — Intelligence Infrastructure</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">NEXUS</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:0.2em;margin-top:12px;text-transform:uppercase">Intelligence Infrastructure</div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+  <div class="loader-pct" id="loader-pct">0%</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor">
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+</div>
+
+<!-- PARTICLES -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="scrollTo('#hero')">NEXUS</div>
+  <div class="nav-links">
+    <a class="nav-link" onclick="scrollTo('#about')">About</a>
+    <a class="nav-link" onclick="scrollTo('#services')">Services</a>
+    <a class="nav-link" onclick="scrollTo('#portfolio')">Portfolio</a>
+    <a class="nav-link" onclick="scrollTo('#team')">Team</a>
+    <a class="nav-link" onclick="scrollTo('#pricing')">Pricing</a>
+    <a class="nav-link" onclick="scrollTo('#blog')">Blog</a>
+    <a class="nav-link" onclick="scrollTo('#contact')">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="scrollTo('#contact')">Get Started →</button>
+  <div class="nav-burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <div class="mobile-link" onclick="scrollTo('#about');toggleMenu()">About</div>
+  <div class="mobile-link" onclick="scrollTo('#services');toggleMenu()">Services</div>
+  <div class="mobile-link" onclick="scrollTo('#portfolio');toggleMenu()">Portfolio</div>
+  <div class="mobile-link" onclick="scrollTo('#team');toggleMenu()">Team</div>
+  <div class="mobile-link" onclick="scrollTo('#pricing');toggleMenu()">Pricing</div>
+  <div class="mobile-link" onclick="scrollTo('#blog');toggleMenu()">Blog</div>
+  <div class="mobile-link" onclick="scrollTo('#contact');toggleMenu()">Contact</div>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="anchor-target">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge" id="hero-badge">
+        <span class="hero-badge-dot"></span>
+        v3.0 — Now Available
+      </div>
+      <h1 class="hero-title" id="hero-title">
+        <span class="line">Build the</span>
+        <span class="line grad">Intelligent</span>
+        <span class="line">Future.</span>
+      </h1>
+      <p class="hero-sub" id="hero-sub">NEXUS delivers enterprise-grade AI infrastructure with real-time inference, distributed compute, and autonomous orchestration at planetary scale.</p>
+      <div class="hero-actions" id="hero-actions">
+        <button class="btn-primary" onclick="scrollTo('#services')">Explore Platform →</button>
+        <button class="btn-ghost" onclick="scrollTo('#portfolio')">View Work</button>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <div>
+          <span class="hero-stat-val">99.99%</span>
+          <div class="hero-stat-lbl">Uptime SLA</div>
+        </div>
+        <div>
+          <span class="hero-stat-val">2.4ms</span>
+          <div class="hero-stat-lbl">Avg Latency</div>
+        </div>
+        <div>
+          <span class="hero-stat-val">180+</span>
+          <div class="hero-stat-lbl">Data Centers</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-canvas-wrap" id="hero-canvas-wrap">
+      <div class="hero-canvas-glow"></div>
+      <canvas id="hero-canvas"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" style="position:relative;z-index:1">
+  <div class="marquee-track" id="marquee-track">
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Neural Processing</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Edge Computing</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Quantum-Ready</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Zero-Latency AI</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Autonomous Systems</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Distributed Inference</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Model Orchestration</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Secure Enclaves</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Neural Processing</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Edge Computing</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Quantum-Ready</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Zero-Latency AI</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Autonomous Systems</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Distributed Inference</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Model Orchestration</div>
+    <div class="marquee-item"><span class="marquee-item-dot"></span>Secure Enclaves</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="anchor-target">
+  <div class="section-inner" style="padding-top:clamp(80px,10vw,160px);padding-bottom:clamp(80px,10vw,160px)">
+    <div class="about-grid">
+      <div class="about-left reveal-left">
+        <div class="section-label">About NEXUS</div>
+        <h2 class="section-title">Where <em>intelligence</em> meets infrastructure</h2>
+        <p class="section-sub" style="margin-bottom:32px">Founded in 2019 by a team of researchers from MIT, Stanford, and CERN — NEXUS reimagines what AI infrastructure should look like at the edge of possibility.</p>
+        <p class="section-sub" style="margin-bottom:40px">We process over 40 trillion operations per day across a self-healing mesh network that spans every inhabited continent — powering the next generation of autonomous systems.</p>
+        <button class="btn-primary" onclick="scrollTo('#team')">Meet the Team →</button>
+      </div>
+      <div class="about-visual reveal-right" style="delay:0.2s">
+        <div class="about-grid-inner">
+          <div class="about-card accent-card tall">
+            <div class="about-card-icon">🧠</div>
+            <div class="about-card-title">Neural Core</div>
+            <div class="about-card-text">Our proprietary NeuralCore architecture processes complex multi-modal data streams with 12× the efficiency of conventional transformers.</div>
+            <div style="margin-top:24px;padding:16px;background:rgba(99,102,241,0.08);border-radius:10px;border:1px solid var(--border2)">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:0.08em;margin-bottom:8px">THROUGHPUT</div>
+              <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:700;background:linear-gradient(135deg,var(--accent3),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">40T ops/s</div>
+            </div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🌍</div>
+            <div class="about-card-title">Global Mesh</div>
+            <div class="about-card-text">180+ PoPs worldwide with automatic failover in under 12ms.</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🔒</div>
+            <div class="about-card-title">Zero-Trust</div>
+            <div class="about-card-text">Military-grade encryption with hardware attestation at every node.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="anchor-target">
+  <div class="stats-bg"></div>
+  <div class="section-inner" style="padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)">
+    <div class="stats-grid">
+      <div class="stat-item reveal" data-delay="1">
+        <span class="stat-number" data-target="12000">0</span>
+        <div class="stat-label">Enterprise Clients</div>
+      </div>
+      <div class="stat-item reveal" data-delay="2">
+        <span class="stat-number" data-target="40">0</span>
+        <div class="stat-label">Trillion Ops / Day</div>
+      </div>
+      <div class="stat-item reveal" data-delay="3">
+        <span class="stat-number" data-target="180">0</span>
+        <div class="stat-label">Global Data Centers</div>
+      </div>
+      <div class="stat-item reveal" data-delay="4">
+        <span class="stat-number" data-target="99">0</span>
+        <div class="stat-label">% Uptime Guarantee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="anchor-target" style="padding:clamp(80px,10vw,160px) 0">
+  <div class="section-inner">
+    <div class="services-header reveal">
+      <div class="section-label" style="justify-content:center">What we build</div>
+      <h2 class="section-title">Enterprise-grade <em>services</em></h2>
+      <p class="section-sub" style="max-width:560px;margin:0 auto">Every product in the NEXUS suite is built for teams who refuse to compromise between performance, security, and developer experience.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" data-delay="1">
+        <div class="service-icon-wrap">⚡</div>
+        <div class="service-title">Inference Cloud</div>
+        <div class="service-text">Deploy any model with single-digit millisecond latency across our globally distributed GPU mesh. Automatic batching, caching, and routing included.</div>
+        <div class="service-tags"><span class="tag">CUDA</span><span class="tag">PyTorch</span><span class="tag">ONNX</span></div>
+      </div>
+      <div class="service-card reveal" data-delay="2">
+        <div class="service-icon-wrap">🔄</div>
+        <div class="service-title">Model Orchestration</div>
+        <div class="service-text">Intelligent multi-model pipelines with DAG-based workflow composition, automatic fallback routing, and cost-optimized scheduling.</div>
+        <div class="service-tags"><span class="tag">DAG</span><span class="tag">Multi-modal</span><span class="tag">Auto-scale</span></div>
+      </div>
+      <div class="service-card reveal" data-delay="3">
+        <div class="service-icon-wrap">🧩</div>
+        <div class="service-title">Vector Database</div>
+        <div class="service-text">Sub-millisecond semantic search across billions of embeddings with HNSW indexing, real-time updates, and hybrid BM25 + ANN retrieval.</div>
+        <div class="service-tags"><span class="tag">HNSW</span><span class="tag">RAG</span><span class="tag">Embeddings</span></div>
+      </div>
+      <div class="service-card reveal" data-delay="1">
+        <div class="service-icon-wrap">🛡️</div>
+        <div class="service-title">AI Guardrails</div>
+        <div class="service-text">Real-time content safety, PII detection, prompt injection defense, and hallucination scoring — running inline at zero latency cost.</div>
+        <div class="service-tags"><span class="tag">Safety</span><span class="tag">Compliance</span><span class="tag">GDPR</span></div>
+      </div>
+      <div class="service-card reveal" data-delay="2">
+        <div class="service-icon-wrap">📊</div>
+        <div class="service-title">Observability Suite</div>
+        <div class="service-text">End-to-end tracing of every AI call with token-level attribution, cost analytics, quality scoring, and drift detection.</div>
+        <div class="service-tags"><span class="tag">OpenTelemetry</span><span class="tag">Grafana</span><span class="tag">Metrics</span></div>
+      </div>
+      <div class="service-card reveal" data-delay="3">
+        <div class="service-icon-wrap">🤖</div>
+        <div class="service-title">Autonomous Agents</div>
+        <div class="service-text">Production-grade agentic frameworks with sandboxed execution, persistent memory, tool use, and human-in-the-loop controls.</div>
+        <div class="service-tags"><span class="tag">Agents</span><span class="tag">MCP</span><span class="tag">Tool Use</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="anchor-target">
+  <div class="section-inner" style="padding-top:clamp(80px,10vw,160px);padding-bottom:clamp(80px,10vw,160px)">
+    <div class="portfolio-header">
+      <div class="reveal-left">
+        <div class="section-label">Featured Work</div>
+        <h2 class="section-title" style="margin-bottom:0">Case <em>Studies</em></h2>
+      </div>
+      <button class="btn-ghost reveal-right" style="flex-shrink:0">View All Projects →</button>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item reveal" data-delay="1">
+        <div class="portfolio-bg" style="background:linear-gradient(135deg,#1a1a3e 0%,#0d1b3e 40%,#1a0a2e 100%)">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden">
+            <canvas id="portfolio-canvas-1" width="600" height="480" style="width:100%;height:100%;object-fit:cover"></canvas>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">AI Infrastructure</div>
+          <div class="portfolio-name">Autonomous Satellite Routing Network</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-delay="2">
+        <div class="portfolio-bg" style="background:linear-gradient(135deg,#0a2a1a,#0d3320,#122a18)">
+          <div style="position:absolute;inset:0;overflow:hidden"><canvas id="portfolio-canvas-2" width="400" height="232" style="width:100%;height:100%"></canvas></div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Genomics AI</div>
+          <div class="portfolio-name">Protein Folding at Scale</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-delay="3">
+        <div class="portfolio-bg" style="background:linear-gradient(135deg,#2a0a1a,#3d0a24,#2a0a18)">
+          <div style="position:absolute;inset:0;overflow:hidden"><canvas id="portfolio-canvas-3" width="400" height="232" style="width:100%;height:100%"></canvas></div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Finance</div>
+          <div class="portfolio-name">Real-Time Risk Engine</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-delay="1">
+        <div class="portfolio-bg" style="background:linear-gradient(135deg,#0a1a2a,#0d2240)"></div>
+        <div class="portfolio-overlay" style="opacity:1">
+          <div class="portfolio-cat">Robotics</div>
+          <div class="portfolio-name">Industrial Vision System</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-delay="2">
+        <div class="portfolio-bg" style="background:linear-gradient(135deg,#1a1a0a,#2a2a10)"></div>
+        <div class="portfolio-overlay" style="opacity:1">
+          <div class="portfolio-cat">Climate Tech</div>
+          <div class="portfolio-name">Grid Optimization AI</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-delay="3">
+        <div class="portfolio-bg" style="background:linear-gradient(135deg,#1a0a2a,#240a3a)"></div>
+        <div class="portfolio-overlay" style="opacity:1">
+          <div class="portfolio-cat">Healthcare</div>
+          <div class="portfolio-name">Diagnostic Inference Platform</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="anchor-target" style="padding:clamp(80px,10vw,160px) 0">
+  <div class="section-inner">
+    <div class="team-header reveal">
+      <div class="section-label" style="justify-content:center">The Builders</div>
+      <h2 class="section-title">World-class <em>talent</em></h2>
+      <p class="section-sub" style="max-width:520px;margin:0 auto">Our team combines decades of experience from the world's leading research institutions and technology companies.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal" data-delay="1">
+        <div class="team-avatar">
+          <div class="team-avatar-bg" style="background:linear-gradient(135deg,#312e81,#4338ca,#6366f1);width:100%;height:100%;position:absolute"></div>
+          <div class="team-avatar-initials">AK</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Aria Kazemi</div>
+          <div class="team-role">CEO & Co-Founder</div>
+          <div class="team-bio">Ex-DeepMind research lead. PhD in Distributed AI from MIT. Built the inference architecture used by 3 of the top 5 AI labs.</div>
+          <div class="team-socials">
+            <a class="team-social" href="#" title="Twitter">𝕏</a>
+            <a class="team-social" href="#" title="LinkedIn">in</a>
+            <a class="team-social" href="#" title="GitHub">⌥</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card reveal" data-delay="2">
+        <div class="team-avatar">
+          <div class="team-avatar-bg" style="background:linear-gradient(135deg,#0c4a6e,#0369a1,#0ea5e9);width:100%;height:100%;position:absolute"></div>
+          <div class="team-avatar-initials">JW</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Juno Wei</div>
+          <div class="team-role">CTO & Co-Founder</div>
+          <div class="team-bio">Former Systems Architect at CERN. Designed distributed computation systems processing petabytes of particle collision data daily.</div>
+          <div class="team-socials">
+            <a class="team-social" href="#" title="Twitter">𝕏</a>
+            <a class="team-social" href="#" title="LinkedIn">in</a>
+            <a class="team-social" href="#" title="GitHub">⌥</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card reveal" data-delay="3">
+        <div class="team-avatar">
+          <div class="team-avatar-bg" style="background:linear-gradient(135deg,#064e3b,#047857,#10b981);width:100%;height:100%;position:absolute"></div>
+          <div class="team-avatar-initials">MS</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Marcus Silva</div>
+          <div class="team-role">VP Engineering</div>
+          <div class="team-bio">Built Cloudflare's edge compute platform. Obsessed with performance, latency, and systems that scale to 10× without rewriting.</div>
+          <div class="team-socials">
+            <a class="team-social" href="#" title="Twitter">𝕏</a>
+            <a class="team-social" href="#" title="LinkedIn">in</a>
+            <a class="team-social" href="#" title="GitHub">⌥</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card reveal" data-delay="4">
+        <div class="team-avatar">
+          <div class="team-avatar-bg" style="background:linear-gradient(135deg,#4a044e,#7e22ce,#a855f7);width:100%;height:100%;position:absolute"></div>
+          <div class="team-avatar-initials">LP</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Léa Perrot</div>
+          <div class="team-role">Chief Science Officer</div>
+          <div class="team-bio">Stanford AI Lab alumna. Pioneered neural scaling laws now used in 40+ frontier model training runs. 60+ peer-reviewed papers.</div>
+          <div class="team-socials">
+            <a class="team-social" href="#" title="Twitter">𝕏</a>
+            <a class="team-social" href="#" title="LinkedIn">in</a>
+            <a class="team-social" href="#" title="GitHub">⌥</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="anchor-target">
+  <div class="section-inner" style="padding-top:clamp(80px,10vw,160px);padding-bottom:clamp(80px,10vw,160px)">
+    <div class="testimonials-header reveal">
+      <div class="section-label" style="justify-content:center">Client Love</div>
+      <h2 class="section-title">What they <em>say</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal" data-delay="1">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">NEXUS replaced our entire ML stack in 3 months. We went from 400ms average inference to under 4ms — and our GPU bill dropped 60%. The team is extraordinary.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,rgba(99,102,241,0.3),rgba(34,211,238,0.2));color:var(--accent3)">RS</div>
+          <div>
+            <div class="testimonial-name">Rachel Stern</div>
+            <div class="testimonial-co">CTO · Aperture Systems</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" data-delay="2">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">We process 8 billion sensor readings per day through NEXUS agents. The reliability is unmatched — 99.998% uptime over 18 months. Nothing comes close.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,rgba(16,185,129,0.3),rgba(5,150,105,0.2));color:#6ee7b7">HN</div>
+          <div>
+            <div class="testimonial-name">Hiroshi Nakamura</div>
+            <div class="testimonial-co">Head of AI · Kōsei Robotics</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" data-delay="3">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">The guardrails alone saved us from three compliance incidents. The observability dashboard gives us visibility we never had before. It's infrastructure that thinks.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,rgba(236,72,153,0.3),rgba(219,39,119,0.2));color:#f9a8d4">AM</div>
+          <div>
+            <div class="testimonial-name">Amara Mensah</div>
+            <div class="testimonial-co">VP Product · Helix Health</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="anchor-target" style="padding:clamp(80px,10vw,160px) 0">
+  <div class="section-inner">
+    <div class="pricing-header reveal">
+      <div class="section-label" style="justify-content:center">Transparent Pricing</div>
+      <h2 class="section-title">Simple, <em>powerful</em> plans</h2>
+      <p class="section-sub" style="max-width:480px;margin:0 auto">No hidden fees. No vendor lock-in. Scale from prototype to planet-scale with the same API.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal" data-delay="1">
+        <div class="pricing-plan">Starter</div>
+        <div class="pricing-price"><span class="amount">$49</span><span class="period">/month</span></div>
+        <div class="pricing-desc">Perfect for teams building their first AI-powered product.</div>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><span class="pricing-check">✓</span>10M inference tokens/month</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>5 concurrent model deployments</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>1GB vector storage</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>Basic guardrails</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>Email support</li>
+        </ul>
+        <button class="pricing-btn pricing-btn-outline">Get Started</button>
+      </div>
+      <div class="pricing-card featured reveal" data-delay="2">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-plan">Scale</div>
+        <div class="pricing-price"><span class="amount">$299</span><span class="period">/month</span></div>
+        <div class="pricing-desc">For production systems demanding enterprise reliability.</div>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><span class="pricing-check">✓</span>100M inference tokens/month</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>Unlimited deployments</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>50GB vector storage</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>Full guardrails suite</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>Dedicated Slack channel</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>99.9% SLA</li>
+        </ul>
+        <button class="pricing-btn pricing-btn-solid">Start Free Trial</button>
+      </div>
+      <div class="pricing-card reveal" data-delay="3">
+        <div class="pricing-plan">Enterprise</div>
+        <div class="pricing-price"><span class="amount">Custom</span></div>
+        <div class="pricing-desc">Unlimited scale with dedicated infrastructure and compliance.</div>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><span class="pricing-check">✓</span>Unlimited everything</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>Dedicated GPU clusters</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>On-premise deployment</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>SOC2, HIPAA, GDPR</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>24/7 dedicated support</li>
+          <li class="pricing-feature"><span class="pricing-check">✓</span>99.99% SLA</li>
+        </ul>
+        <button class="pricing-btn pricing-btn-outline">Contact Sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" class="anchor-target">
+  <div class="section-inner" style="padding-top:clamp(80px,10vw,160px);padding-bottom:clamp(80px,10vw,160px)">
+    <div class="blog-header">
+      <div class="reveal-left">
+        <div class="section-label">Latest Thinking</div>
+        <h2 class="section-title" style="margin-bottom:0">From our <em>Lab</em></h2>
+      </div>
+      <button class="btn-ghost reveal-right">All Articles →</button>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal" data-delay="1">
+        <div class="blog-image">
+          <div class="blog-image-bg" style="background:linear-gradient(135deg,#1e1b4b,#312e81,#4338ca,#0c4a6e);width:100%;height:100%"></div>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-cat">Research</span>
+            <span class="blog-date">May 2026</span>
+          </div>
+          <div class="blog-title">Why Speculative Decoding Changes Everything About LLM Serving</div>
+          <div class="blog-excerpt">We cut inference latency by 3.8× without any model quality degradation. Here's the architecture that made it possible.</div>
+          <div class="blog-read">Read Article <span>→</span></div>
+        </div>
+      </div>
+      <div class="blog-card reveal" data-delay="2">
+        <div class="blog-image">
+          <div class="blog-image-bg" style="background:linear-gradient(135deg,#064e3b,#047857,#065f46,#1a2e1a);width:100%;height:100%"></div>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-cat">Engineering</span>
+            <span class="blog-date">Apr 2026</span>
+          </div>
+          <div class="blog-title">Building a Self-Healing Distributed Inference Mesh at Planet Scale</div>
+          <div class="blog-excerpt">How we architected a zero-downtime failover system across 180 data centers using Raft consensus and custom hardware attestation.</div>
+          <div class="blog-read">Read Article <span>→</span></div>
+        </div>
+      </div>
+      <div class="blog-card reveal" data-delay="3">
+        <div class="blog-image">
+          <div class="blog-image-bg" style="background:linear-gradient(135deg,#450a0a,#7f1d1d,#991b1b,#1a0a0a);width:100%;height:100%"></div>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-cat">AI Safety</span>
+            <span class="blog-date">Mar 2026</span>
+          </div>
+          <div class="blog-title">Our Approach to Production-Grade AI Guardrails in High-Stakes Environments</div>
+          <div class="blog-excerpt">A deep dive into the multi-layer defense architecture we built after working with healthcare and finance clients on regulatory compliance.</div>
+          <div class="blog-read">Read Article <span>→</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="anchor-target" style="padding:clamp(80px,10vw,160px) 0;background:linear-gradient(180deg,transparent,rgba(13,13,26,0.4),transparent)">
+  <div class="section-inner">
+    <div class="timeline-header reveal">
+      <div class="section-label" style="justify-content:center">Our Journey</div>
+      <h2 class="section-title">Built to <em>last</em></h2>
+    </div>
+    <div class="timeline-track" style="max-width:680px;margin:0 auto">
+      <div class="timeline-item reveal" data-delay="1">
+        <div class="timeline-year">2019</div>
+        <div class="timeline-event">NEXUS Founded</div>
+        <div class="timeline-desc">Three researchers leave DeepMind with a thesis: the world needs inference infrastructure as reliable as power grids. NEXUS is born in a San Francisco garage.</div>
+      </div>
+      <div class="timeline-item reveal" data-delay="2">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-event">Series A — $18M</div>
+        <div class="timeline-desc">Andreessen Horowitz leads a $18M Series A. First 100 enterprise customers. First global data center comes online in Frankfurt.</div>
+      </div>
+      <div class="timeline-item reveal" data-delay="3">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-event">NeuralCore Architecture Released</div>
+        <div class="timeline-desc">Our proprietary inference architecture achieves 12× efficiency over conventional transformers. Published at NeurIPS 2022 to standing ovation.</div>
+      </div>
+      <div class="timeline-item reveal" data-delay="4">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-event">Series C — $240M</div>
+        <div class="timeline-desc">180+ data centers. 12,000+ enterprise clients. $240M Series C at a $2.4B valuation. The most trusted name in AI infrastructure.</div>
+      </div>
+      <div class="timeline-item reveal" data-delay="5">
+        <div class="timeline-year">2026 →</div>
+        <div class="timeline-event">The Next Frontier</div>
+        <div class="timeline-desc">Quantum-ready compute, on-device sovereign AI, and the world's first self-orchestrating model mesh. The future is already running on NEXUS.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="anchor-target" style="padding:clamp(80px,10vw,160px) 0">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="section-label">Let's Build Together</div>
+        <div class="contact-info-title">Start your <em style="font-style:normal;background:linear-gradient(135deg,var(--accent2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">intelligence</em> journey</div>
+        <div class="contact-info-sub">Tell us what you're building. Our solutions engineers will design a custom architecture and have you running in production within 48 hours.</div>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">HQ</div>
+              <div class="contact-item-value">Urgench, Khorazem, Uzbekistan</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">sanjar@nexus.ai</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">⚡</div>
+            <div>
+              <div class="contact-item-label">Response time</div>
+              <div class="contact-item-value">Under 4 hours for enterprise inquiries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <div style="margin-bottom:28px">
+          <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:6px">Send us a message</div>
+          <div style="font-size:13px;color:var(--text2)">We'll get back to you within one business day.</div>
+        </div>
+        <div class="form-group form-row">
+          <div><label class="form-label">First Name</label><input class="form-input" placeholder="Sanjar" type="text"></div>
+          <div><label class="form-label">Last Name</label><input class="form-input" placeholder="Rajabboyev" type="text"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Work Email</label>
+          <input class="form-input" placeholder="sanjar@nexus.ai" type="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company</label>
+          <input class="form-input" placeholder="Aperture Systems" type="text">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell us about your infrastructure needs, expected scale, and timeline..."></textarea>
+        </div>
+        <button class="form-submit" onclick="this.textContent='Sent! ✓';this.style.background='linear-gradient(135deg,#10b981,#047857)'">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">NEXUS</span>
+        <div class="footer-desc">Intelligence infrastructure for teams that refuse to compromise. Built by researchers. Trusted by enterprises.</div>
+        <div class="footer-socials">
+          <a class="footer-social" href="#" title="Twitter">𝕏</a>
+          <a class="footer-social" href="#" title="LinkedIn">in</a>
+          <a class="footer-social" href="#" title="GitHub">⌥</a>
+          <a class="footer-social" href="#" title="Discord">◈</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <ul class="footer-links">
+          <li><a>Inference Cloud</a></li>
+          <li><a>Model Orchestration</a></li>
+          <li><a>Vector Database</a></li>
+          <li><a>AI Guardrails</a></li>
+          <li><a>Observability</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a>About</a></li>
+          <li><a>Blog</a></li>
+          <li><a>Careers</a></li>
+          <li><a>Press</a></li>
+          <li><a>Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <ul class="footer-links">
+          <li><a>Documentation</a></li>
+          <li><a>API Reference</a></li>
+          <li><a>Status</a></li>
+          <li><a>Changelog</a></li>
+          <li><a>Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copyright">© Sanjar 2026 NEXUS Technologies, Inc. All rights reserved.</div>
+      <div style="display:flex;align-items:center;gap:24px">
+        <div class="footer-legal">
+          <a>Privacy</a>
+          <a>Terms</a>
+          <a>Cookies</a>
+        </div>
+        <div class="dark-mode-toggle" onclick="toggleDarkMode(this)" title="Toggle theme">
+          <div class="dark-mode-knob" id="theme-knob"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script src="./js/script.js">
+</script>
+</body>
+</html>
